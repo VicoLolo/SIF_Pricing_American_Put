@@ -120,8 +120,8 @@ class TianTree:
 
 def price_am_put_tian(S0, K, r, sigma, T, N):
     tian_tree = TianTree(S0, K, r, sigma, T, N) # we call __init__
-    price, stock_tree, option_tree =  tian_tree.pricing_american()
-    return price
+    result = tian_tree.price_both()
+    return result
 
 if __name__ == "__main__":
     # We can define some parameters for testing the pricing
@@ -132,5 +132,9 @@ if __name__ == "__main__":
     T = 1.0 # 1 year
     N = 100
 
-    price =  price_am_put_tian(S0, K, r, sigma, T, N)
-    print("The price of this American Put is approximately : $", round(price,4))
+    result =  price_am_put_tian(S0, K, r, sigma, T, N)
+    print("The price of this American Put is approximately : $", round(result['american'],4))
+    print("\n For the benchmark (european put), the price is $", round(result['european'],4))
+    print("\n The early exercise premium is $", round(result['early_exercise_premium'],4))
+
+
